@@ -1,0 +1,28 @@
+-- go.mod --
+module play
+
+go 1.24
+-- main.go --
+package main
+
+import (
+	"fmt"
+	"play/order"
+)
+
+func main() { fmt.Println(order.Total(3)) }
+-- order/order.go --
+package order
+
+import "play/user"
+
+const Price = 100
+
+func Total(n int) int { return n * Price * user.Discount() / 100 }
+-- user/user.go --
+package user
+
+import "play/order"
+
+func Discount() int { return 90 }
+func Spent(n int) int { return n * order.Price }
